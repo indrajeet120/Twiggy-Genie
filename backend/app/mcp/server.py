@@ -10,6 +10,7 @@ from pydantic import BaseModel
 from sqlalchemy import select
 
 from mcp.server.fastmcp import FastMCP
+from mcp.server.transport_security import TransportSecuritySettings
 
 from app.database import AsyncSessionLocal
 from app.models import (
@@ -43,6 +44,20 @@ mcp = FastMCP(
     "Twiggy Genie",
     stateless_http=True,
     json_response=False,
+    transport_security=TransportSecuritySettings(
+        enable_dns_rebinding_protection=True,
+        allowed_hosts=[
+            "twiggy-genie-p8i2.onrender.com",
+            "twiggy-genie-p8i2.onrender.com:*",
+            "127.0.0.1:*",
+            "localhost:*",
+        ],
+        allowed_origins=[
+            "https://twiggy-genie-p8i2.onrender.com",
+            "http://127.0.0.1:*",
+            "http://localhost:*",
+        ],
+    ),
 )
 
 current_user_id = ContextVar("current_user_id", default=None)
@@ -887,4 +902,21 @@ class BearerAuthMiddleware:
         })
 
 
-mcp_http_app = BearerAuthMiddleware(mcp.streamable_http_app())
+# mcp_http_app = BearerAuthMiddleware(mcp.streamable_http_app())
+transport_security = TransportSecuritySettings(
+    allowed_hosts=[
+        "twiggy-genie-p8i2.onrender.com",
+        "twiggy-genie-p8i2.onrender.com:*",
+        "127.0.0.1:*",
+        "localhost:*",
+    ],
+    allowed_origins=[
+        "https://twiggy-genie-p8i2.onrender.com",
+        "http://127.0.0.1:*",
+        "http://localhost:*",
+    ],
+)
+
+mcp_http_app = BearerAuthMiddleware(
+    mcp.streamable_http_app()
+)
