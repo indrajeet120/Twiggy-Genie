@@ -12,6 +12,40 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for system diagrams, database schema, MCP
 
 ---
 
+🏗️ Architecture
+
+                  User
+                    |
+                    v
+             Genie Chat Interface
+                    |
+                    v
+              Groq AI Agent
+                    |
+                    v
+             Remote MCP Server
+               /mcp endpoint
+                    |
+       +------------+------------+
+       |            |            |
+       v            v            v
+ Restaurant      Cart        Order
+  Search       Management   Management
+       |            |            |
+       +------------+------------+
+                    |
+                    v
+             FastAPI Backend
+                    |
+                    v
+              Supabase DB
+             PostgreSQL
+
+
+
+
+
+
 ## Tech Stack
 
 - **Backend:** Python 3.11, FastAPI, Pydantic v2, Uvicorn
